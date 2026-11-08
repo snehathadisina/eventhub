@@ -107,6 +107,7 @@ import TicketRow from '../components/TicketRow';
 import useAuth from '../hooks/useAuth';
 import { formatDateTime } from '../utils/format';
 import AddToCalendar from '../components/AddToCalendar';
+import EventAssistant from '../components/EventAssistant';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -202,6 +203,7 @@ export default function EventDetail() {
       )}
 
       {!loading && event && (
+        
         <article className="detail">
           {event.category && <span className="badge">{event.category}</span>}
           <h1>{event.title}</h1>
@@ -253,6 +255,7 @@ export default function EventDetail() {
               </table>
             </div>
           )}
+        <EventAssistant key={id} eventId={id} />
         </article>
       )}
     </div>

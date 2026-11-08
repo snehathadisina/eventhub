@@ -286,3 +286,17 @@ body {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+
+.assistant { border: 1px solid var(--border); border-radius: 12px; padding: 1rem 1.25rem; margin-top: 2rem; background: var(--card); }
+.assistant h2 { margin: 0 0 0.25rem; }
+.assistant-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; }
+.chip { border: 1px solid var(--border); background: transparent; border-radius: 999px; padding: 0.3rem 0.8rem; cursor: pointer; font-size: 0.85rem; color: var(--text); }
+.chip:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+.chip:disabled { opacity: 0.6; cursor: not-allowed; }
+.assistant-form { display: flex; gap: 0.5rem; }
+.assistant-form input { flex: 1; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; }
+.qa { margin-top: 1rem; display: grid; gap: 0.9rem; }
+.qa-question { font-weight: 600; }
+.qa-answer { background: rgba(79, 70, 229, 0.07); border-radius: 8px; padding: 0.6rem 0.8rem; margin-top: 0.3rem; white-space: pre-wrap; }
+.qa-error { color: var(--danger-text); font-size: 0.9rem; margin-top: 0.3rem; }
