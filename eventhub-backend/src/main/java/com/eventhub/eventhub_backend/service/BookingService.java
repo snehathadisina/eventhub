@@ -144,6 +144,45 @@ public class BookingService {
         List<Ticket> tickets = ticketRepository.findByBookingIdIn(List.of(booking.getId()));
         return BookingResponse.from(booking, tickets);
     }
+@Transactional
+public void cancelAfterRefund(Long bookingId) {
+
+    Booking booking = bookingRepository.findByIdForUpdate(bookingId)
+            .orElseThrow(() -> new ResponseStatusException(
+                    HttpStatus.NOT_FOUND, "Booking not found"));
+
+    // Prevent duplicate stock restoration
+    if (booking.getStatus() != BookingStatus.CONFIRMED) {
+        return;
+    }
+
+    TicketType ticketType = booking.getTicketType();
+    Event event = ticketType.getEvent();
+
+    if (!event.getStartTime().isAfter(LocalDateTime.now())) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Event has already started");
+    }
+
+    if (ticketRepository.countCheckedInByBooking(bookingId) > 0) {
+        throw new ResponseStatusException(
+                HttpStatus.CONFLICT, "Some tickets from this booking were already used");
+    }
+
+    booking.setStatus(BookingStatus.CANCELLED);
+    booking.setExpiresAt(null);
+
+    int restored = ticketTypeRepository.incrementStock(
+            ticketType.getId(), booking.getQuantity());
+
+    if (restored == 0) {
+        throw new IllegalStateException(
+                "Could not restore stock for booking " + bookingId);
+    }
+
+    notificationService.bookingCancelled(booking);
+    waitingListPromotionService.promoteFor(ticketType.getId());
+}
 
     private TicketType loadTicketType(Long ticketTypeId) {
         Optional<TicketType> found = useAtomicUpdate

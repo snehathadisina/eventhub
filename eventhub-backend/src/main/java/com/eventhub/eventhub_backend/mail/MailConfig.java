@@ -1,5 +1,6 @@
 package com.eventhub.eventhub_backend.mail;
 
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;

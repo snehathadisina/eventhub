@@ -11,7 +11,7 @@ import com.eventhub.eventhub_backend.enums.EmailType;
 import com.eventhub.eventhub_backend.enums.EventStatus;
 import com.eventhub.eventhub_backend.enums.PaymentStatus;
 import com.eventhub.eventhub_backend.enums.WaitingListStatus;
-import com.eventhub.eventhub_backend.mail.MailTransport;
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import com.eventhub.eventhub_backend.repository.BookingRepository;
 import com.eventhub.eventhub_backend.repository.EmailMessageRepository;
 import com.eventhub.eventhub_backend.repository.EventRepository;

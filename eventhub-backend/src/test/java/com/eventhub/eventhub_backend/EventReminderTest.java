@@ -6,7 +6,7 @@ import com.eventhub.eventhub_backend.entity.EmailMessage;
 import com.eventhub.eventhub_backend.entity.Event;
 import com.eventhub.eventhub_backend.enums.EmailType;
 import com.eventhub.eventhub_backend.mail.EventReminderJob;
-import com.eventhub.eventhub_backend.mail.MailTransport;
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import com.eventhub.eventhub_backend.repository.EmailMessageRepository;
 import com.eventhub.eventhub_backend.repository.EventRepository;
 import com.eventhub.eventhub_backend.repository.TicketTypeRepository;

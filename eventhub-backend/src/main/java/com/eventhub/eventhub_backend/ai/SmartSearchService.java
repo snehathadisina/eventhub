@@ -88,7 +88,7 @@ public class SmartSearchService {
         // The date is part of the key because "this weekend" means different days on different days
         String cacheKey = today + "|" + clean.toLowerCase(Locale.ROOT);
         var cached = cache.get(cacheKey);
-        
+
         if (cached.isPresent()) {
             return cached.get();
         }

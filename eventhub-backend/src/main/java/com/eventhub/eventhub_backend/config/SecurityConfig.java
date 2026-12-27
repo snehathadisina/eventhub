@@ -62,12 +62,16 @@ public class SecurityConfig {
                 .sessionManagement(session -> session
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/api/health", "/error").permitAll()
+                        .requestMatchers("/api/auth/**", "/api/health","/api/webhooks/razorpay", "/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/events", "/api/events/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/ai/status").permitAll()
 //                        .requestMatchers(HttpMethod.POST, "/api/events/*/ask").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/api/clubs").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/uploads/**").permitAll()
+//                        .requestMatchers("/api/auth/**", "/api/health", "/error").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/events/*/ask", "/api/ai/smart-search").permitAll()
                         .requestMatchers("/api/organizer/**").hasRole("ORGANIZER")
+                        .requestMatchers(HttpMethod.GET, "/api/past-events", "/api/past-events/**").permitAll()
                         .anyRequest().authenticated())
                 .oauth2ResourceServer(oauth2 -> oauth2
                         .jwt(jwt -> jwt.jwtAuthenticationConverter(converter)));

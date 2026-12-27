@@ -53,8 +53,14 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             where b.ticketType.event.id = :eventId and b.status in :statuses
             order by b.id
             """)
+
+
     List<Long> findIdsByEventAndStatusIn(@Param("eventId") Long eventId,
                                          @Param("statuses") Collection<BookingStatus> statuses);
+
+    @Query("select b from Booking b where b.id = :id")
+    Optional<Booking> findBookingForWebhook(@Param("id") Long id);
+
 
     // Confirmed bookings for published events that start inside the window
     @Query("""

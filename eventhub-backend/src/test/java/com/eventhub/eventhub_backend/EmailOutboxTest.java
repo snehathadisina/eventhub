@@ -8,7 +8,7 @@ import com.eventhub.eventhub_backend.entity.Event;
 import com.eventhub.eventhub_backend.enums.EmailStatus;
 import com.eventhub.eventhub_backend.enums.EmailType;
 import com.eventhub.eventhub_backend.mail.EmailSenderJob;
-import com.eventhub.eventhub_backend.mail.MailTransport;
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import com.eventhub.eventhub_backend.mail.NotificationService;
 import com.eventhub.eventhub_backend.repository.BookingRepository;
 import com.eventhub.eventhub_backend.repository.EmailMessageRepository;

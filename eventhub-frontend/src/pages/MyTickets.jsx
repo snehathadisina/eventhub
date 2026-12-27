@@ -104,9 +104,6 @@ export default function MyTickets() {
     <div className="container page">
       <div className="page-header">
         <h1>My tickets</h1>
-        <button type="button" className="btn btn-outline" onClick={() => setRefreshKey((k) => k + 1)}>
-          Refresh
-        </button>
       </div>
 
       {notice && <div className="alert-success" role="status">{notice}</div>}

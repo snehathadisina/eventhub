@@ -5,6 +5,7 @@ import api from '../api/client';
 import { getErrorMessage } from '../api/errors';
 import { toApiValue, toInputValue } from '../utils/format';
 import AiDraftPanel from '../components/AiDraftPanel';
+import ImageUpload from '../components/ImageUpload';
 
 const EMPTY = {
   title: '',
@@ -107,6 +108,11 @@ function EventFormBody({ eventId, initial }) {
           <textarea id="description" name="description" rows={5} maxLength={2000}
                     value={form.description} onChange={handleChange} />
         </div>
+
+        <ImageUpload
+          value={form.imageUrl}
+          onChange={(url) => setForm((prev) => ({ ...prev, imageUrl: url }))}
+        />
 
         <div className="form-row">
           <div className="field">

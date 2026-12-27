@@ -3,6 +3,7 @@ package com.eventhub.eventhub_backend.mail;
 import com.eventhub.eventhub_backend.entity.EmailMessage;
 import com.eventhub.eventhub_backend.enums.EmailStatus;
 import com.eventhub.eventhub_backend.repository.EmailMessageRepository;
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;

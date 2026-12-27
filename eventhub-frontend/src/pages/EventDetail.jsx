@@ -108,6 +108,9 @@ import useAuth from '../hooks/useAuth';
 import { formatDateTime } from '../utils/format';
 import AddToCalendar from '../components/AddToCalendar';
 import EventAssistant from '../components/EventAssistant';
+import ClubBadge from '../components/ClubBadge';
+import usePageTitle from '../hooks/usePageTitle';
+import { imageSrc } from '../utils/image';
 
 export default function EventDetail() {
   const { id } = useParams();
@@ -175,6 +178,7 @@ export default function EventDetail() {
 
   const loading = result.id !== id;
   const { event, started, notFound, error } = result;
+  usePageTitle(event ? event.title : 'Event');
 
   const waitingByTicketType = {};
   if (isAuthenticated) {
@@ -205,6 +209,7 @@ export default function EventDetail() {
       {!loading && event && (
         
         <article className="detail">
+          {event.imageUrl && <img className="detail-cover" src={imageSrc(event.imageUrl)} alt="" />}
           {event.category && <span className="badge">{event.category}</span>}
           <h1>{event.title}</h1>
           <p className="event-meta">
@@ -215,6 +220,7 @@ export default function EventDetail() {
             {[event.venue, event.city].filter(Boolean).join(', ')}
           </p>
           <p className="muted">Organized by {event.organizerName}</p>
+          <ClubBadge eventId={id} />
           <AddToCalendar eventId={id} />
 
           {event.description && <p className="detail-desc">{event.description}</p>}

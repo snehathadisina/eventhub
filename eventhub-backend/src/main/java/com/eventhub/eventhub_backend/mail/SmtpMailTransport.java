@@ -1,5 +1,6 @@
 package com.eventhub.eventhub_backend.mail;
 
+import com.eventhub.eventhub_backend.repository.MailTransport;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;

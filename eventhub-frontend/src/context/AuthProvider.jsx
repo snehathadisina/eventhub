@@ -1,4 +1,5 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { isCancel } from 'axios';
 import { googleLogout } from '@react-oauth/google';
 import api from '../api/client';
 import { clearSession, loadSession, saveSession } from '../api/session';
@@ -6,6 +7,26 @@ import { AuthContext } from './authContext';
 
 export default function AuthProvider({ children }) {
   const [session, setSession] = useState(() => loadSession());
+  const [adminCheck, setAdminCheck] = useState({ token: null, admin: false });
+
+  // Ask the server whether this logged-in user is an admin
+  useEffect(() => {
+    if (!session?.token) return undefined;
+    const controller = new AbortController();
+
+    api
+      .get('/api/admin/me', { signal: controller.signal })
+      .then(({ data }) => setAdminCheck({ token: session.token, admin: data.admin === true }))
+      .catch((err) => {
+        if (!isCancel(err)) setAdminCheck({ token: session.token, admin: false });
+      });
+
+    return () => controller.abort();
+  }, [session?.token]);
+
+  // Worked out from the session, so nothing is set synchronously in an effect.
+  // After logout the token no longer matches, so this becomes false straight away.
+  const isAdmin = Boolean(session?.token) && adminCheck.token === session.token && adminCheck.admin;
 
   const startSession = useCallback((data) => {
     const next = {
@@ -53,12 +74,13 @@ export default function AuthProvider({ children }) {
       user: session?.user ?? null,
       isAuthenticated: session !== null,
       isOrganizer: session?.user?.role === 'ORGANIZER',
+      isAdmin,
       login,
       loginWithGoogle,
       register,
       logout,
     }),
-    [session, login, loginWithGoogle, register, logout],
+    [session, isAdmin, login, loginWithGoogle, register, logout],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
